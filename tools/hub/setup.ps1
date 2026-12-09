@@ -50,7 +50,7 @@ $ProgressPreference = 'SilentlyContinue'
 
 $Product = 'Prey VR'
 $ProductFile = 'Prey VR'
-$Version = '1.0.3'
+$Version = '1.0.4'
 $Title = 'Prey VR'
 $Engine = 'PreyVR.exe'
 $EngineArgs = '+set logFile 2'

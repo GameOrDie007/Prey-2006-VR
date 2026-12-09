@@ -58,6 +58,17 @@ If you have questions concerning this license or the applicable additional terms
 
 #include "tools/edit_public.h"
 
+// THE HEADSET'S GPU ON A LAPTOP. Prey draws with OpenGL, and on a laptop with
+// an integrated and a discrete GPU an OpenGL program starts on the integrated
+// one unless the exe asks otherwise. The headset's runtime runs on the
+// discrete GPU, so the session never started and the game closed at once
+// (a player's 3080 Ti laptop, 1.0.3). These two exports are how a game asks
+// the NVIDIA and AMD drivers for the discrete GPU.
+extern "C" {
+__declspec(dllexport) DWORD NvOptimusEnablement = 0x00000001;
+__declspec(dllexport) int AmdPowerXpressRequestHighPerformance = 1;
+}
+
 #include <SDL_main.h>
 
 idCVar Win32Vars_t::win_outputDebugString( "win_outputDebugString", "0", CVAR_SYSTEM | CVAR_BOOL, "" );
